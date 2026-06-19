@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AJ Slide Tracker</title>
+    <link rel="stylesheet" href="./shared.css" />
+  </head>
+  <body class="popup">
+    <main id="root" class="stack" aria-live="polite">
+      <header class="popup-header stack">
+        <span class="brand-mark">AJ Tracker</span>
+        <h1 id="title">Loading…</h1>
+        <p id="subtitle" class="muted">&nbsp;</p>
+      </header>
+
+      <section id="stats" class="stats row" hidden>
+        <div class="stat">
+          <span class="stat-label">Elapsed</span>
+          <span class="stat-value" id="elapsed">00:00</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Events</span>
+          <span class="stat-value" id="events">0</span>
+        </div>
+      </section>
+
+      <button id="primary" class="btn btn-primary" type="button">
+        <span id="primary-label">Start session</span>
+      </button>
+
+      <button
+        id="empty-state-options"
+        class="link empty-state-link"
+        type="button"
+        hidden
+      >
+        ⚙ Open Options
+      </button>
+
+      <div id="secondary" class="row" hidden>
+        <button id="open-recorder" class="btn btn-ghost" type="button" title="Optional — open the PDF + mic recorder tab">Mic / PDF capture</button>
+        <button id="pause" class="btn btn-ghost" type="button">Pause</button>
+      </div>
+
+      <div id="capture-box" class="capture-box" hidden>
+        <span id="capture-status" class="capture-status">Slide capture: off</span>
+        <button
+          id="capture-retry"
+          class="link"
+          type="button"
+          title="Capture the active tab's slides"
+          hidden
+        >
+          Capture this tab
+        </button>
+      </div>
+
+      <footer class="popup-footer row">
+        <span id="last-event" class="muted">No events yet</span>
+        <div class="footer-links">
+          <button id="options" class="link" type="button">Options</button>
+          <button id="sessions" class="link" type="button">Sessions</button>
+        </div>
+      </footer>
+
+      <div id="toast" class="toast" role="alert" hidden></div>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

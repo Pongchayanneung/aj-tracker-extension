@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "AJ Slide Tracker",
+  "version": "0.8.0",
+  "description": "Logs AJ's slide + Canva present/audio + tab-capture visual slide detection + YouTube + tab activity to the AJ Slide Recorder backend for voice/slide sync.",
+  "permissions": ["tabs", "webNavigation", "storage", "scripting", "activeTab", "commands", "alarms", "tabCapture", "offscreen"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://*.canva.com/*",
+    "https://docs.google.com/presentation/*",
+    "http://localhost:*/*",
+    "https://*/*"
+  ],
+  "background": { "service_worker": "src/background/service-worker.ts", "type": "module" },
+  "content_scripts": [
+    { "matches": ["https://www.youtube.com/*"], "js": ["src/content/youtube.ts"], "run_at": "document_idle" },
+    { "matches": ["https://*.canva.com/*"], "js": ["src/content/canva.ts"], "run_at": "document_idle" },
+    { "matches": ["https://docs.google.com/presentation/*"], "js": ["src/content/slides.ts"], "run_at": "document_idle" }
+  ],
+  "action": { "default_popup": "src/ui/popup.html", "default_title": "AJ Slide Tracker" },
+  "options_page": "src/ui/options.html",
+  "commands": {
+    "slide_next": { "suggested_key": { "default": "Ctrl+Shift+Period" }, "description": "Mark slide change (next)" },
+    "slide_back": { "suggested_key": { "default": "Ctrl+Shift+Comma" }, "description": "Mark slide change (back)" },
+    "marker": { "suggested_key": { "default": "Ctrl+Shift+M" }, "description": "Mark moment" }
+  },
+  "icons": { "16": "public/icons/16.png", "48": "public/icons/48.png", "128": "public/icons/128.png" }
+}

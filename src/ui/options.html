@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AJ Slide Tracker — Options</title>
+    <link rel="stylesheet" href="./shared.css" />
+  </head>
+  <body class="options">
+    <main class="options-shell stack">
+      <header class="stack">
+        <span class="brand-mark">AJ Tracker</span>
+        <h1>Options</h1>
+        <p class="muted">
+          One-click record. The extension auto-creates a session on the AJ Slide
+          Recorder backend and opens the recorder tab. You only need the admin
+          token here.
+        </p>
+      </header>
+
+      <section class="card stack">
+        <label for="apiBase">API base</label>
+        <input
+          type="url"
+          id="apiBase"
+          placeholder="http://localhost:3000"
+          autocomplete="off"
+          spellcheck="false"
+        />
+
+        <label for="adminToken">Admin token <span class="muted">(<code>ADMIN_BOOTSTRAP_TOKEN</code>)</span></label>
+        <input
+          type="password"
+          id="adminToken"
+          placeholder="paste ADMIN_BOOTSTRAP_TOKEN from .env.local"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <div class="help">
+          Stored only in this browser's <code>chrome.storage.local</code>. Never sent
+          to anywhere except your configured API base.
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="openRecorderOnStart" />
+          <span>
+            Auto-open recorder tab on Start
+            <span class="muted">
+              — Use only if you also want our PDF recorder to capture mic audio
+              in parallel. Off by default; the extension still logs Canva,
+              YouTube, and tab activity without it.
+            </span>
+          </span>
+        </label>
+
+        <div class="row">
+          <button id="save" class="btn btn-primary" type="button">Save</button>
+          <button id="test" class="btn btn-ghost" type="button">Test connection</button>
+          <button id="wipe" class="btn btn-ghost btn-quiet" type="button">Wipe local state</button>
+        </div>
+
+        <div id="notice"></div>
+      </section>
+
+      <section class="card stack">
+        <label>Microphone</label>
+        <div class="help">
+          The extension records mic audio in the background (no recorder tab).
+          Grant microphone access once here — an offscreen recorder can't show a
+          permission prompt itself.
+        </div>
+        <div class="row">
+          <button id="enableMic" class="btn btn-primary" type="button">Enable microphone</button>
+          <span id="micStatus" class="muted">checking…</span>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

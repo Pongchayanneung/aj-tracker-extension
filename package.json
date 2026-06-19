@@ -1,0 +1,18 @@
+{
+  "name": "aj-tracker-chrome",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "AJ Slide Tracker — Chrome MV3 extension that logs YouTube + slide + tab activity to the AJ Slide Recorder backend.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "package": "vite build && cd dist && zip -r ../aj-tracker.zip ."
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.0.0-beta.25",
+    "@types/chrome": "^0.0.268",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.2"
+  }
+}
